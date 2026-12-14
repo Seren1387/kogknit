@@ -1,0 +1,51 @@
+{
+  "name": "kogknit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first development history tools for Kogknit.",
+  "type": "module",
+  "scripts": {
+    "import:codex": "node scripts/testCodexImporter.js",
+    "inspect:codex": "node scripts/testCodexImporter.js --session",
+    "test:codex-importer": "node scripts/testCodexImporter.js --self-test",
+    "test:context-package": "node --test plugin/context/buildCodexTransferPackage.test.js",
+    "test:context-injection": "node scripts/testContextInjection.js --synthetic-test",
+    "test:saved-context-transfer": "node scripts/testSavedContextTransfer.js",
+    "prepare:context-injection": "node scripts/testContextInjection.js --prepare",
+    "context:inject": "node scripts/injectTextContext.js",
+    "context:resume": "node scripts/resumeInjectedContext.js",
+    "context:update-test": "node scripts/updateTestThreadContext.js",
+    "context": "node scripts/contextManager.js",
+    "test:context-management": "node --test plugin/context/contextManagement.test.js plugin/codex/contextInjection.test.js",
+    "test:surgical-context": "node scripts/testSurgicalContextEditing.js",
+    "experiment:positional-insertion": "node scripts/experimentPositionalInjection.js",
+    "experiment:genuine-positional-records": "node scripts/experimentGenuinePositionalRecords.js",
+    "experiment:final-surgical-context": "node scripts/finalSurgicalContextExperiment.js",
+    "dev": "node scripts/startDevelopment.js",
+    "dev:server": "node server/localServer.js",
+    "dev:website": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test:local": "node --test server/readProjectStructure.test.js server/localServer.test.js website/src/projectGraphLayout.test.js",
+    "test": "npm run test:codex-importer && npm run test:local && npm run build"
+  },
+  "dependencies": {
+    "@dnd-kit/helpers": "^0.5.3",
+    "@dnd-kit/react": "^0.5.3",
+    "@xyflow/react": "^12.9.3",
+    "elkjs": "^0.11.0",
+    "express": "^5.1.0",
+    "js-tiktoken": "^1.0.21",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.1",
+    "vite": "^7.2.6"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
